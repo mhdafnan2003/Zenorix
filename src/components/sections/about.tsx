@@ -1,7 +1,8 @@
+import { arrow, isArabic, localizePath, t } from "@/i18n"
 import { useRef } from "react"
 import { motion, MotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion"
 
-const aboutHeadlineLines = [
+const englishHeadlineLines = [
   "Zenorix is a digital solutions company",
   "helping startups and growing businesses",
   "build a strong digital presence. We develop",
@@ -11,6 +12,21 @@ const aboutHeadlineLines = [
   "practical, scalable solutions. Our goal is",
   "simple: help businesses grow through technology.",
 ]
+
+const arabicHeadlineLines = [
+  "Zenorix شركة حلول رقمية تساعد",
+  "الشركات الناشئة والأعمال النامية",
+  "على بناء حضور رقمي قوي. نطوّر",
+  "مواقع عالية الأداء وبرمجيات مخصصة",
+  "وتطبيقات جوال، ونجمع بين التصميم",
+  "الإبداعي والتقنية الحديثة لنقدم",
+  "حلولًا عملية قابلة للتوسع. هدفنا",
+  "بسيط: مساعدة الأعمال على النمو بالتقنية.",
+]
+
+const aboutHeadlineLines = isArabic ? arabicHeadlineLines : englishHeadlineLines
+// the fill sweeps in the reading direction
+const hiddenClip = isArabic ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)"
 
 const AboutHeadlineLine = ({
   children,
@@ -27,7 +43,7 @@ const AboutHeadlineLine = ({
   const lineReveal = useTransform(
     progress,
     [index / lineCount, (index + 1) / lineCount],
-    ["inset(0 100% 0 0)", "inset(0 0% 0 0)"],
+    [hiddenClip, "inset(0 0% 0 0%)"],
   )
 
   return (
@@ -38,7 +54,7 @@ const AboutHeadlineLine = ({
         className="zenorix-about__headline-line-fill"
         data-text={children}
         aria-hidden="true"
-        style={{ clipPath: reduceMotion ? "inset(0 0% 0 0)" : lineReveal }}
+        style={{ clipPath: reduceMotion ? "inset(0 0% 0 0%)" : lineReveal }}
       />
     </span>
   )
@@ -73,7 +89,7 @@ const About = () => {
       <div className="zenorix-about__inner">
         <div className="zenorix-about__content">
           <motion.div className="zenorix-about__intro" {...reveal}>
-            <h2 className="zenorix-about__label"><i className="ri-arrow-right-up-line" aria-hidden="true" />About us</h2>
+            <h2 className="zenorix-about__label"><i className="ri-arrow-right-up-line" aria-hidden="true" />{t("About us")}</h2>
             <div ref={headlineRef} className="zenorix-about__headline">
               <p id="about-title" className="zenorix-about__headline-text">
                 {aboutHeadlineLines.map((line, index) => (
@@ -88,13 +104,13 @@ const About = () => {
                 ))}
               </p>
             </div>
-            <a className="zenorix-about__cta" href="/about" aria-label="Learn more about Zenorix">
-              <span>Learn About Us</span>
-              <span aria-hidden="true">↗</span>
+            <a className="zenorix-about__cta" href={localizePath("/about")} aria-label={t("Learn more about Zenorix")}>
+              <span>{t("Learn About Us")}</span>
+              <span aria-hidden="true">{arrow}</span>
             </a>
           </motion.div>
 
-          <div className="zenorix-about__stats" aria-label="Zenorix highlights">
+          <div className="zenorix-about__stats" aria-label={t("Zenorix highlights")}>
             {highlights.map((highlight, index) => (
               <motion.article
                 className="zenorix-about__stat"
@@ -105,17 +121,17 @@ const About = () => {
                 transition={{ duration: 0.5, delay: reduceMotion ? 0 : index * 0.08 }}
               >
                 <div className="zenorix-about__stat-box">
-                  <p className="zenorix-about__stat-title">{highlight.title}</p>
-                  <p className="zenorix-about__stat-value">{highlight.value}</p>
+                  <p className="zenorix-about__stat-title">{t(highlight.title)}</p>
+                  <p className="zenorix-about__stat-value"><bdi dir="ltr">{highlight.value}</bdi></p>
                 </div>
-                <p className="zenorix-about__stat-note">{highlight.note}</p>
+                <p className="zenorix-about__stat-note">{t(highlight.note)}</p>
               </motion.article>
             ))}
           </div>
         </div>
 
         <div className="zenorix-about__media">
-          <div className="zenorix-about__glowing-mark" role="img" aria-label="Zenorix Z logo">
+          <div className="zenorix-about__glowing-mark" role="img" aria-label={t("Zenorix Z logo")}>
             <img className="zenorix-about__neon-emblem" src="/images/about/purple-z-clean.png" alt="" loading="lazy" />
           </div>
         </div>

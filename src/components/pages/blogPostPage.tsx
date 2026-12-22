@@ -1,13 +1,15 @@
 import { Link, Navigate, useParams } from "react-router-dom"
-import { getBlogPost } from "@utils/fackData/blogData"
-import { serviceLinks } from "@/lib/seo"
+import { blogPosts } from "@utils/fackData/blogData"
+import { blogPostsAr } from "@/i18n/blogData.ar"
+import { getServiceLinks } from "@/lib/seo"
+import { formatDate, isArabic, lang, t } from "@/i18n"
 
-const formatDate = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+const posts = isArabic ? blogPostsAr : blogPosts
+const serviceLinks = getServiceLinks(lang)
 
 const BlogPostPage = () => {
   const { slug } = useParams<{ slug: string }>()
-  const post = slug ? getBlogPost(slug) : undefined
+  const post = posts.find((p) => p.slug === slug)
   if (!post) return <Navigate to="/blog" replace />
 
   return (
@@ -16,7 +18,7 @@ const BlogPostPage = () => {
         <div className="zenorix-svcpage__inner">
           <p className="zenorix-svcpage__pill"><i className="ri-arrow-right-up-line" aria-hidden="true" />{post.category}</p>
           <h1 className="zenorix-blog__title">{post.title}</h1>
-          <p>By {post.author} · <time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time> · {post.readingMinutes} min read</p>
+          <p>{t("By")} {post.author} · <time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time> · {post.readingMinutes} {t("min read")}</p>
         </div>
       </section>
       <article className="zenorix-contact__content zenorix-legal">
@@ -27,12 +29,12 @@ const BlogPostPage = () => {
             if (block.type === "ul") return <ul key={i}>{block.items.map((item) => <li key={item}>{item}</li>)}</ul>
             return <ol key={i}>{block.items.map((item) => <li key={item}>{item}</li>)}</ol>
           })}
-          <h2>Explore our services</h2>
+          <h2>{t("Explore our services")}</h2>
           <ul>
             {serviceLinks.map((l) => <li key={l.href}><Link to={l.href}>{l.label}</Link></li>)}
-            <li><Link to="/contact">Contact Zenorix</Link></li>
+            <li><Link to="/contact">{t("Contact Zenorix")}</Link></li>
           </ul>
-          <p><Link to="/blog">← Back to all articles</Link></p>
+          <p><Link to="/blog">{isArabic ? "→" : "←"} {t("Back to all articles")}</Link></p>
         </div>
       </article>
     </main>

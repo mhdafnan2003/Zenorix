@@ -1,3 +1,4 @@
+import { isArabic, t } from "@/i18n";
 import { useEffect } from "react";
 import { motion, useAnimation } from "framer-motion";
 
@@ -66,6 +67,7 @@ const Preloader = () => {
                     initial={{ y: 0, opacity: 1 }}
                     animate={textControls}
                 >
+                    {isArabic ? <span>{t("Loading")}</span> : <>
                     <motion.span>L</motion.span>
                     <motion.span>o</motion.span>
                     <motion.span>a</motion.span>
@@ -73,6 +75,7 @@ const Preloader = () => {
                     <motion.span>i</motion.span>
                     <motion.span>n</motion.span>
                     <motion.span>g</motion.span>
+                    </>}
                 </motion.div>
             </div>
         </motion.div>

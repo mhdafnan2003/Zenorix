@@ -1,3 +1,5 @@
+import { t } from "@/i18n"
+
 const sections = [
   {
     title: "1. Information We Collect",
@@ -69,38 +71,36 @@ const PrivacyPage = () => (
   <main className="zenorix-contact">
     <section className="zenorix-contact__hero">
       <div className="zenorix-svcpage__inner">
-        <p className="zenorix-svcpage__pill"><i className="ri-arrow-right-up-line" aria-hidden="true" />Legal</p>
-        <h1>Privacy <span>Policy</span></h1>
-        <p>Effective Date: July 22, 2025</p>
+        <p className="zenorix-svcpage__pill"><i className="ri-arrow-right-up-line" aria-hidden="true" />{t("Legal")}</p>
+        <h1>{t("Privacy")} <span>{t("Policy")}</span></h1>
+        <p>{t("Effective Date: July 22, 2025")}</p>
       </div>
     </section>
-    <section className="zenorix-contact__content zenorix-legal" aria-label="Privacy Policy">
+    <section className="zenorix-contact__content zenorix-legal" aria-label={t("Privacy Policy")}>
       <div className="zenorix-svcpage__inner">
         <p>
-          At Zenorix, your privacy is our priority. We are committed to safeguarding your personal data and ensuring
-          transparency in how we collect, use, and protect your information. This Privacy Policy describes our practices
-          regarding data collection, usage, disclosure, and your rights under applicable laws.
+          {t("At Zenorix, your privacy is our priority. We are committed to safeguarding your personal data and ensuring transparency in how we collect, use, and protect your information. This Privacy Policy describes our practices regarding data collection, usage, disclosure, and your rights under applicable laws.")}
         </p>
         {sections.map((section) => (
           <section key={section.title}>
-            <h2>{section.title}</h2>
-            <p>{section.intro}</p>
+            <h2>{t(section.title)}</h2>
+            <p>{t(section.intro)}</p>
             {"items" in section && (
               <ul>
                 {section.items.map(([label, text]) => (
-                  <li key={text}>{label ? <><strong>{label}:</strong> {text}</> : text}</li>
+                  <li key={text}>{label ? <><strong>{t(label)}:</strong> {t(text)}</> : t(text)}</li>
                 ))}
               </ul>
             )}
-            {"outro" in section && <p>{section.outro}</p>}
+            {"outro" in section && <p>{t(section.outro)}</p>}
           </section>
         ))}
         <section>
-          <h2>9. Contact Us</h2>
-          <p>If you have questions, concerns, or requests regarding this Privacy Policy, please reach out:</p>
+          <h2>{t("9. Contact Us")}</h2>
+          <p>{t("If you have questions, concerns, or requests regarding this Privacy Policy, please reach out:")}</p>
           <ul>
-            <li>Email: <a href="mailto:zenorix.digitals@gmail.com">zenorix.digitals@gmail.com</a></li>
-            <li>Website: <a href="https://www.zenorix.in">www.zenorix.in</a></li>
+            <li>{t("Email:")} <a href="mailto:zenorix.digitals@gmail.com">zenorix.digitals@gmail.com</a></li>
+            <li>{t("Website:")} <a href="https://www.zenorix.in">www.zenorix.in</a></li>
           </ul>
         </section>
       </div>

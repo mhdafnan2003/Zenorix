@@ -1,7 +1,11 @@
+import { arrow, isArabic, t } from "@/i18n"
 import { useState } from "react"
 import { useParams, Navigate } from "react-router-dom"
 import { MeshGradient } from "@paper-design/shaders-react"
-import { servicePages } from "./servicePageData"
+import { servicePages as englishServicePages } from "./servicePageData"
+import { servicePagesAr } from "@/i18n/servicePageData.ar"
+
+const servicePages = isArabic ? servicePagesAr : englishServicePages
 
 const ServicePage = () => {
   const { slug } = useParams<{ slug: string }>()
@@ -33,7 +37,7 @@ const ServicePage = () => {
           <p className="zenorix-svcpage__lead">{data.heroSubtitle}</p>
           <div className="zenorix-svcpage__hero-actions">
             <a href="tel:+916282878105" className="zenorix-svcpage__btn zenorix-svcpage__btn--primary">
-              <i className="ri-phone-line" aria-hidden="true" /> Book a Free Call
+              <i className="ri-phone-line" aria-hidden="true" /> {t("Book a Free Call")}
             </a>
             <a
               href="https://wa.me/916282878105?text=I%20want%20to%20know%20more%20about%20your%20services."
@@ -41,7 +45,7 @@ const ServicePage = () => {
               rel="noopener noreferrer"
               className="zenorix-svcpage__btn zenorix-svcpage__btn--secondary"
             >
-              <i className="ri-whatsapp-line" aria-hidden="true" /> WhatsApp Us
+              <i className="ri-whatsapp-line" aria-hidden="true" /> {t("WhatsApp Us")}
             </a>
           </div>
         </div>
@@ -54,9 +58,9 @@ const ServicePage = () => {
         <div className="zenorix-svcpage__inner">
           <div className="zenorix-svcpage__head">
             <p className="zenorix-svcpage__pill">
-              <i className="ri-arrow-right-up-line" aria-hidden="true" />What We Offer
+              <i className="ri-arrow-right-up-line" aria-hidden="true" />{t("What We Offer")}
             </p>
-            <h2 id="svc-offer-title">Services We Offer</h2>
+            <h2 id="svc-offer-title">{t("Services We Offer")}</h2>
           </div>
           <div className="zenorix-svcpage__grid zenorix-svcpage__grid--3">
             {data.subServices.map((s) => (
@@ -79,12 +83,12 @@ const ServicePage = () => {
         <div className="zenorix-svcpage__inner">
           <div className="zenorix-svcpage__head">
             <p className="zenorix-svcpage__pill">
-              <i className="ri-arrow-right-up-line" aria-hidden="true" />Our Process
+              <i className="ri-arrow-right-up-line" aria-hidden="true" />{t("Our Process")}
             </p>
             <h2 id="svc-process-title">{data.processTitle}</h2>
             <p className="zenorix-svcpage__process-sub">{data.processSubtitle}</p>
           </div>
-          <ol className="zenorix-svcpage__process" aria-label="Development process steps">
+          <ol className="zenorix-svcpage__process" aria-label={t("Development process steps")}>
             {data.process.map((step) => (
               <li key={step.step} className="zenorix-svcpage__step">
                 <span className="zenorix-svcpage__step-num" aria-hidden="true">{step.step}</span>
@@ -103,11 +107,11 @@ const ServicePage = () => {
         <div className="zenorix-svcpage__inner">
           <div className="zenorix-svcpage__head">
             <p className="zenorix-svcpage__pill">
-              <i className="ri-arrow-right-up-line" aria-hidden="true" />Industries
+              <i className="ri-arrow-right-up-line" aria-hidden="true" />{t("Industries")}
             </p>
             <h2 id="svc-industries-title">{data.industriesTitle}</h2>
           </div>
-          <ul className="zenorix-svcpage__industries" aria-label="Industries we serve">
+          <ul className="zenorix-svcpage__industries" aria-label={t("Industries we serve")}>
             {data.industries.map((ind) => (
               <li key={ind.name} className="zenorix-svcpage__industry-tag">
                 <i className="ri-checkbox-circle-line" aria-hidden="true" />
@@ -124,11 +128,11 @@ const ServicePage = () => {
           <div className="zenorix-svcpage__faq-layout">
             <div className="zenorix-svcpage__faq-left">
               <p className="zenorix-svcpage__pill">
-                <i className="ri-arrow-right-up-line" aria-hidden="true" />FAQs
+                <i className="ri-arrow-right-up-line" aria-hidden="true" />{t("FAQs")}
               </p>
-              <h2 id="svc-faq-title">Have more questions?<br />We've got answers</h2>
+              <h2 id="svc-faq-title">{t("Have more questions?")}<br />{t("We've got answers")}</h2>
               <a href="mailto:zenorix.digitals@gmail.com" className="zenorix-svcpage__faq-contact">
-                zenorix.digitals@gmail.com ↗
+                zenorix.digitals@gmail.com {arrow}
               </a>
             </div>
             <div className="zenorix-svcpage__faq-right">
@@ -170,11 +174,11 @@ const ServicePage = () => {
       </section>
       <section className="zenorix-aboutpage__cta">
         <div className="zenorix-aboutpage__inner">
-          <h2>Ready to start your project?</h2>
-          <p>Call us or send a message and our team will get back to you shortly.</p>
+          <h2>{t("Ready to start your project?")}</h2>
+          <p>{t("Call us or send a message and our team will get back to you shortly.")}</p>
           <div className="zenorix-aboutpage__cta-actions">
             <a href="tel:+916282878105" className="zenorix-aboutpage__btn zenorix-aboutpage__btn--light">
-              <i className="ri-phone-line" aria-hidden="true" /> Call +91 62828 78105
+              <i className="ri-phone-line" aria-hidden="true" /> {t("Call")} <bdi dir="ltr">+91 62828 78105</bdi>
             </a>
             <a
               href="https://wa.me/916282878105?text=I%20want%20to%20know%20more%20about%20your%20services."
@@ -182,10 +186,10 @@ const ServicePage = () => {
               rel="noopener noreferrer"
               className="zenorix-aboutpage__btn"
             >
-              <i className="ri-whatsapp-line" aria-hidden="true" /> Message on WhatsApp
+              <i className="ri-whatsapp-line" aria-hidden="true" /> {t("Message on WhatsApp")}
             </a>
             <a href="mailto:zenorix.digitals@gmail.com" className="zenorix-aboutpage__btn">
-              <i className="ri-mail-line" aria-hidden="true" /> Email us
+              <i className="ri-mail-line" aria-hidden="true" /> {t("Email us")}
             </a>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { t } from "@/i18n"
 import { Link } from "react-router-dom"
 import SectionTitle from "@components/ui/sectionTitle"
 
@@ -41,8 +42,8 @@ const Services = () => {
         <div className="row">
           <div className="col-xl-12 col-lg-12">
             <SectionTitle>
-              <SectionTitle.Title>Websites, software &amp; apps</SectionTitle.Title>
-              <SectionTitle.Description>Get expert solutions for every digital need</SectionTitle.Description>
+              <SectionTitle.Title>{t("Websites, software & apps")}</SectionTitle.Title>
+              <SectionTitle.Description>{t("Get expert solutions for every digital need")}</SectionTitle.Description>
             </SectionTitle>
           </div>
         </div>
@@ -52,18 +53,18 @@ const Services = () => {
               <Link
                 to={service.slug}
                 className="zenorix-services__row"
-                aria-label={`Explore ${service.title} services`}
+                aria-label={`${t("Explore")} ${t(service.title)}`}
               >
                 <div className="zenorix-services__name">
                   <span>{String(index + 1).padStart(2, "0")}.</span>
-                  <h3>{service.title}</h3>
+                  <h3>{t(service.title)}</h3>
                 </div>
                 <ul className="zenorix-services__tags">
                   {service.tags.map((tag) => (
-                    <li key={tag}># {tag}</li>
+                    <li key={tag}># {t(tag)}</li>
                   ))}
                 </ul>
-                <p className="zenorix-services__desc">{service.description}</p>
+                <p className="zenorix-services__desc">{t(service.description)}</p>
               </Link>
             </li>
           ))}

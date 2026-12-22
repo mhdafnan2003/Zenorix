@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { useLocation } from "react-router-dom"
+import { localizePath } from "../i18n"
 import { DEFAULT_IMAGE, SITE_URL, getRouteSeo } from "./seo"
 
 const setMeta = (attr: "name" | "property", key: string, content: string) => {
@@ -19,7 +20,7 @@ export const useSeo = () => {
 
   useEffect(() => {
     const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname
-    const seo = getRouteSeo(path)
+    const seo = getRouteSeo(localizePath(path))
     if (!seo) return
     const url = `${SITE_URL}${seo.path === "/" ? "/" : seo.path}`
     const image = seo.image ?? DEFAULT_IMAGE

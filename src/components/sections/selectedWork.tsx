@@ -1,3 +1,4 @@
+import { arrow, t } from '@/i18n'
 import LazyVideo from '@components/ui/lazyVideo'
 type Work = {
   title: string
@@ -86,11 +87,11 @@ const SelectedWork = () => {
       <div className="zenorix-work__inner">
         <div className="zenorix-work__top">
           <p className="zenorix-about__label zenorix-work__label">
-            <i className="ri-arrow-right-up-line" aria-hidden="true" />Projects
+            <i className="ri-arrow-right-up-line" aria-hidden="true" />{t("Projects")}
           </p>
-          <h2 id="work-title" className="zenorix-work__heading">Featured Projects</h2>
+          <h2 id="work-title" className="zenorix-work__heading">{t("Featured Projects")}</h2>
           <a className="zenorix-work__more" href="https://portfolio.zenorix.in" target="_blank" rel="noopener noreferrer">
-            More works
+            {t("More works")}
           </a>
         </div>
         {works.map((work, index) => (
@@ -103,21 +104,21 @@ const SelectedWork = () => {
                 <h3>{work.title}</h3>
                 <span>{work.year}</span>
               </header>
-              <p className="zenorix-work__tagline">{work.tagline}</p>
-              <p className="zenorix-work__desc">{work.description}</p>
+              <p className="zenorix-work__tagline">{t(work.tagline)}</p>
+              <p className="zenorix-work__desc">{t(work.description)}</p>
               <dl className="zenorix-work__meta">
                 <div>
-                  <dt>Service</dt>
-                  <dd><span>{work.service}</span></dd>
+                  <dt>{t("Service")}</dt>
+                  <dd><span>{t(work.service)}</span></dd>
                 </div>
                 <div>
-                  <dt>Published</dt>
-                  <dd><span>©{work.year}</span></dd>
+                  <dt>{t("Published")}</dt>
+                  <dd><span><bdi dir="ltr">©{work.year}</bdi></span></dd>
                 </div>
                 <div>
-                  <dt>{work.linkLabel}</dt>
+                  <dt>{t(work.linkLabel)}</dt>
                   <dd>
-                    <a href={work.link} target="_blank" rel="noopener noreferrer">{work.linkText} ↗</a>
+                    <a href={work.link} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">{work.linkText}</bdi> {arrow}</a>
                   </dd>
                 </div>
               </dl>

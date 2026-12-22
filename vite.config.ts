@@ -2,7 +2,8 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import fs from 'fs'
 import path from 'path';
-import { DEFAULT_IMAGE, SITE_NAME, SITE_URL, getRouteSeo, routes, serviceLinks, type RouteSeo } from './src/lib/seo'
+import { DEFAULT_IMAGE, SITE_NAME, SITE_URL, getRouteSeo, getServiceLinks, routes, type RouteSeo } from './src/lib/seo'
+import { localizePath, t } from './src/i18n'
 
 const escapeAttr = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -16,16 +17,19 @@ const renderSeoHead = (route: RouteSeo) => {
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" />`,
     `<link rel="canonical" href="${url}" />`,
+    ...((['en', 'ar', 'x-default'] as const).map(
+      (code) => `<link rel="alternate" hreflang="${code}" href="${SITE_URL}${localizePath(route.basePath, code === 'ar' ? 'ar' : 'en')}" />`,
+    )),
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
-    `<meta property="og:locale" content="en_IN" />`,
+    `<meta property="og:locale" content="${route.lang === 'ar' ? 'ar_AR' : 'en_IN'}" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${image}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="Zenorix: website, app and software development in Kerala" />`,
+    `<meta property="og:image:alt" content="${t('Zenorix: website, app and software development in Kerala', route.lang)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:site" content="@zenorix_group" />`,
     `<meta name="twitter:title" content="${title}" />`,
@@ -42,14 +46,21 @@ const renderSeoHead = (route: RouteSeo) => {
 const renderRootFallback = (route: RouteSeo) =>
   `<main style="max-width:760px;margin:0 auto;padding:96px 24px;background:#07050d;color:#f7f2ff;font-family:sans-serif">` +
   `<h1>${escapeAttr(route.h1)}</h1><p>${escapeAttr(route.intro)}</p>` +
-  `<nav aria-label="Main"><a href="/">Home</a> <a href="/about">About</a> <a href="/contact">Contact</a> ` +
-  serviceLinks.map((l) => `<a href="${l.href}">${escapeAttr(l.label)}</a>`).join(' ') +
+  `<nav aria-label="Main">` +
+  [['/', 'Home'], ['/about', 'About'], ['/contact', 'Contact']]
+    .map(([href, label]) => `<a href="${localizePath(href, route.lang)}">${t(label, route.lang)}</a>`)
+    .join(' ') +
+  ' ' +
+  getServiceLinks(route.lang)
+    .map((l) => `<a href="${localizePath(l.href, route.lang)}">${escapeAttr(l.label)}</a>`)
+    .join(' ') +
   `</nav></main>`
 
 const ROOT_BLOCK = /<!-- root:start -->[\s\S]*<!-- root:end -->/
 const SEO_BLOCK = /<!-- seo:start -->[\s\S]*<!-- seo:end -->/
 const withSeo = (html: string, route: RouteSeo) =>
   html
+    .replace(/<html[^>]*>/, route.lang === 'ar' ? '<html lang="ar" dir="rtl">' : '<html lang="en-IN">')
     .replace(SEO_BLOCK, () => `<!-- seo:start -->\n    ${renderSeoHead(route)}\n    <!-- seo:end -->`)
     .replace(ROOT_BLOCK, () => `<!-- root:start -->${renderRootFallback(route)}<!-- root:end -->`)
 

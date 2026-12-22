@@ -1,3 +1,4 @@
+import { localizePath, t } from "@/i18n"
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 
@@ -24,13 +25,13 @@ const Footer = () => {
                         <div className="col-12 d-flex justify-content-center">
                             <div className="footer-bottom-menu">
                                 <ul className="d-flex flex-wrap gap-3 justify-content-center list-unstyled mb-0 text-center">
-                                    <li><a href="/">Home</a></li>
-                                    <li><a href="/about">About Us</a></li>
-                                    <li><a href="/#service">Service</a></li>
-                                    <li><a href="/blog">Blog</a></li>
-                                    <li><a href="/contact">Contact</a></li>
-                                    <li><a href="/privacy-policy">Privacy Policy</a></li>
-                                    <li>Terms &amp; Conditions</li>
+                                    <li><a href={localizePath("/")}>{t("Home")}</a></li>
+                                    <li><a href={localizePath("/about")}>{t("About Us")}</a></li>
+                                    <li><a href={localizePath("/#service")}>{t("Services")}</a></li>
+                                    <li><a href={localizePath("/blog")}>{t("Blog")}</a></li>
+                                    <li><a href={localizePath("/contact")}>{t("Contact")}</a></li>
+                                    <li><a href={localizePath("/privacy-policy")}>{t("Privacy Policy")}</a></li>
+                                    <li>{t("Terms & Conditions")}</li>
                                 </ul>
                             </div>
                         </div>
@@ -39,13 +40,13 @@ const Footer = () => {
                     {/* Row 3 - Services (crawlable internal links) */}
                     <div className="row mb-3">
                         <div className="col-12 d-flex justify-content-center">
-                            <nav className="footer-bottom-menu" aria-label="Services">
+                            <nav className="footer-bottom-menu" aria-label={t("Services")}>
                                 <ul className="d-flex flex-wrap gap-3 justify-content-center list-unstyled mb-0 text-center">
-                                    <li><a href="/services/website-development">Website Development in Kerala</a></li>
-                                    <li><a href="/services/ecommerce-development">E-commerce Development</a></li>
-                                    <li><a href="/services/custom-software-development">Custom Software Development</a></li>
-                                    <li><a href="/services/mobile-app-development">Mobile App Development</a></li>
-                                    <li><a href="/services/ui-ux-design-branding">UI/UX Design &amp; Branding</a></li>
+                                    <li><a href={localizePath("/services/website-development")}>{t("Website Development in Kerala")}</a></li>
+                                    <li><a href={localizePath("/services/ecommerce-development")}>{t("E-commerce Development")}</a></li>
+                                    <li><a href={localizePath("/services/custom-software-development")}>{t("Custom Software Development")}</a></li>
+                                    <li><a href={localizePath("/services/mobile-app-development")}>{t("Mobile App Development")}</a></li>
+                                    <li><a href={localizePath("/services/ui-ux-design-branding")}>{t("UI/UX Design & Branding")}</a></li>
                                 </ul>
                             </nav>
                         </div>
@@ -55,8 +56,8 @@ const Footer = () => {
                     <div className="row mb-3">
                         <div className="col-12 text-center">
                             <address className="mb-0">
-                                Zenorix, First Floor, Space11, Koodathai, Kozhikode (Calicut), Kerala 673573 ·{" "}
-                                <a href="tel:+916282878105">+91 62828 78105</a> ·{" "}
+                                {t("Zenorix, First Floor, Space11, Koodathai, Kozhikode (Calicut), Kerala 673573")} ·{" "}
+                                <a href="tel:+916282878105"><bdi dir="ltr">+91 62828 78105</bdi></a> ·{" "}
                                 <a href="mailto:zenorix.digitals@gmail.com">zenorix.digitals@gmail.com</a>
                             </address>
                         </div>
@@ -67,7 +68,7 @@ const Footer = () => {
                         <div className="col-12 text-center">
                             <div className="copyright-text">
                                 <p>
-                                  Copyright <a href="/">zenorix.in</a> All Rights Reserved.
+                                  {t("Copyright")} <a href={localizePath("/")}>zenorix.in</a> {t("All Rights Reserved.")}
                                 </p>
                             </div>
                         </div>
