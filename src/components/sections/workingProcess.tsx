@@ -1,3 +1,4 @@
+import { t } from "@/i18n"
 import SectionTitle from "@components/ui/sectionTitle"
 import { workProcessData } from "../../utils/fackData/workProcessData"
 import SlideUp from "@utils/animations/slideUp"
@@ -9,9 +10,9 @@ const WorkingProcess = () => {
                 <div className="row">
                     <div className="col-xl-12 col-lg-12">
                         <SectionTitle>
-                            <SectionTitle.Name>Our Approach</SectionTitle.Name>
-                            <SectionTitle.Title>Design. Build. Deploy.</SectionTitle.Title>
-                            <SectionTitle.Description>We keep it simple, fast, and focused on results.</SectionTitle.Description>
+                            <SectionTitle.Name>{t("Our Approach")}</SectionTitle.Name>
+                            <SectionTitle.Title>{t("Design. Build. Deploy.")}</SectionTitle.Title>
+                            <SectionTitle.Description>{t("We keep it simple, fast, and focused on results.")}</SectionTitle.Description>
                         </SectionTitle>
                     </div>
                 </div>
@@ -67,10 +68,10 @@ const Card = ({ img, id, title, description, index, icon }: PropsType) => {
                 </div>
                 <div className="content-box">
                     <div className="title-box">
-                        <h3>{title}</h3>
+                        <h3>{t(title)}</h3>
                     </div>
                     <div className="text-box">
-                        <p>{description}</p>
+                        <p>{t(description)}</p>
                     </div>
                 </div>
             </div>

@@ -3,6 +3,10 @@
 import { servicePages } from "../components/pages/servicePageData"
 import { faqCategories } from "../utils/fackData/faqData"
 import { blogPosts } from "../utils/fackData/blogData"
+import { servicePagesAr } from "../i18n/servicePageData.ar"
+import { faqCategoriesAr } from "../i18n/faqData.ar"
+import { blogPostsAr } from "../i18n/blogData.ar"
+import { localizePath, t, type Lang } from "../i18n"
 
 export const SITE_URL = "https://www.zenorix.in"
 export const SITE_NAME = "Zenorix"
@@ -10,6 +14,9 @@ export const DEFAULT_IMAGE = `${SITE_URL}/images/og-zenorix.jpg`
 const ORG_ID = `${SITE_URL}/#organization`
 
 export type RouteSeo = {
+  lang: Lang
+  // path without the language prefix, shared by both versions of a page
+  basePath: string
   path: string
   title: string
   description: string
@@ -76,13 +83,13 @@ const website = {
   url: `${SITE_URL}/`,
   name: SITE_NAME,
   publisher: { "@id": ORG_ID },
-  inLanguage: "en-IN",
+  inLanguage: ["en-IN", "ar"],
 }
 
-const breadcrumbs = (items: { name: string; path: string }[]) => ({
+const breadcrumbs = (lang: Lang, items: { name: string; path: string }[]) => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  itemListElement: [{ name: "Home", path: "/" }, ...items].map((item, i) => ({
+  itemListElement: [{ name: t("Home", lang), path: localizePath("/", lang) }, ...items].map((item, i) => ({
     "@type": "ListItem",
     position: i + 1,
     name: item.name,
@@ -100,78 +107,80 @@ const faqPage = (faqs: { question: string; answer: string }[]) => ({
   })),
 })
 
-export const routes: RouteSeo[] = [
+const buildRoutes = (lang: Lang): RouteSeo[] => {
+  const ar = lang === "ar"
+  const pages: Omit<RouteSeo, "lang" | "basePath">[] = [
   {
     path: "/",
-    h1: "Digital Solutions. Built for Growth.",
+    h1: t("Digital Solutions. Built for Growth.", lang),
     intro:
-      "Zenorix is a digital solutions company in Kozhikode (Calicut), Kerala, helping startups and growing businesses with website development, e-commerce, custom software and mobile app development.",
-    title: "Zenorix | Website & App Development Company in Kerala",
+      t("Zenorix is a digital solutions company in Kozhikode (Calicut), Kerala, helping startups and growing businesses with website development, e-commerce, custom software and mobile app development.", lang),
+    title: t("Zenorix | Website & App Development Company in Kerala", lang),
     description:
-      "Zenorix is a website, e-commerce, custom software and mobile app development company in Kozhikode (Calicut), Kerala, building fast, SEO-ready digital products.",
+      t("Zenorix is a website, e-commerce, custom software and mobile app development company in Kozhikode (Calicut), Kerala, building fast, SEO-ready digital products.", lang),
     changefreq: "weekly",
     priority: 1,
     jsonLd: [
       organization,
       website,
-      faqPage(faqCategories.flatMap((c) => c.items.map((i) => ({ question: i.question, answer: i.ans })))),
+      faqPage((ar ? faqCategoriesAr : faqCategories).flatMap((c) => c.items.map((i) => ({ question: i.question, answer: i.ans })))),
     ],
   },
   {
     path: "/about",
-    h1: "About Us",
+    h1: t("About Us", lang),
     intro:
-      "Zenorix is a Kozhikode-based team of web designers and developers building websites, software and mobile apps for businesses across Kerala since 2022.",
-    title: "About Zenorix | Web & Software Developers in Kozhikode, Kerala",
+      t("Zenorix is a Kozhikode-based team of web designers and developers building websites, software and mobile apps for businesses across Kerala since 2022.", lang),
+    title: t("About Zenorix | Web & Software Developers in Kozhikode, Kerala", lang),
     description:
-      "Meet Zenorix, a Kozhikode-based team of web designers and developers building websites, software and mobile apps for businesses across Kerala since 2022.",
+      t("Meet Zenorix, a Kozhikode-based team of web designers and developers building websites, software and mobile apps for businesses across Kerala since 2022.", lang),
     changefreq: "monthly",
     priority: 0.7,
     jsonLd: [
-      { "@context": "https://schema.org", "@type": "AboutPage", url: `${SITE_URL}/about`, about: { "@id": ORG_ID } },
-      breadcrumbs([{ name: "About", path: "/about" }]),
+      { "@context": "https://schema.org", "@type": "AboutPage", url: `${SITE_URL}${localizePath("/about", lang)}`, about: { "@id": ORG_ID } },
+      breadcrumbs(lang, [{ name: t("About", lang), path: localizePath("/about", lang) }]),
     ],
   },
   {
     path: "/contact",
-    h1: "Great ideas start with a conversation.",
+    h1: t("Great ideas start with a conversation.", lang),
     intro:
-      "Tell us what you are building. Call +91 62828 78105 or visit Zenorix at First Floor, Space11, Koodathai, Kozhikode (Calicut), Kerala 673573.",
-    title: "Contact Zenorix | Website Developers in Calicut, Kerala",
+      t("Tell us what you are building. Call +91 62828 78105 or visit Zenorix at First Floor, Space11, Koodathai, Kozhikode (Calicut), Kerala 673573.", lang),
+    title: t("Contact Zenorix | Website Developers in Calicut, Kerala", lang),
     description:
-      "Talk to Zenorix about your website, e-commerce store, software or mobile app. Call +91 62828 78105 or visit us at Koodathai, Kozhikode (Calicut), Kerala.",
+      t("Talk to Zenorix about your website, e-commerce store, software or mobile app. Call +91 62828 78105 or visit us at Koodathai, Kozhikode (Calicut), Kerala.", lang),
     changefreq: "monthly",
     priority: 0.7,
     jsonLd: [
-      { "@context": "https://schema.org", "@type": "ContactPage", url: `${SITE_URL}/contact`, about: { "@id": ORG_ID } },
-      breadcrumbs([{ name: "Contact", path: "/contact" }]),
+      { "@context": "https://schema.org", "@type": "ContactPage", url: `${SITE_URL}${localizePath("/contact", lang)}`, about: { "@id": ORG_ID } },
+      breadcrumbs(lang, [{ name: t("Contact", lang), path: localizePath("/contact", lang) }]),
     ],
   },
   {
     path: "/privacy-policy",
-    h1: "Privacy Policy",
+    h1: t("Privacy Policy", lang),
     intro:
-      "How Zenorix collects, uses, shares and protects your personal information, and the rights you have over your data.",
-    title: "Privacy Policy | Zenorix",
+      t("How Zenorix collects, uses, shares and protects your personal information, and the rights you have over your data.", lang),
+    title: t("Privacy Policy | Zenorix", lang),
     description:
-      "Read how Zenorix collects, uses and protects your personal data, including cookies and analytics, and how to exercise your rights.",
+      t("Read how Zenorix collects, uses and protects your personal data, including cookies and analytics, and how to exercise your rights.", lang),
     changefreq: "monthly",
     priority: 0.3,
-    jsonLd: [breadcrumbs([{ name: "Privacy Policy", path: "/privacy-policy" }])],
+    jsonLd: [breadcrumbs(lang, [{ name: t("Privacy Policy", lang), path: localizePath("/privacy-policy", lang) }])],
   },
   {
     path: "/blog",
-    h1: "Insights on websites, apps & growth",
+    h1: t("Insights on websites, apps & growth", lang),
     intro:
-      "Practical guides from the Zenorix team on website development, e-commerce, software and mobile apps for businesses in Kerala.",
-    title: "Blog | Website & App Development Guides for Kerala | Zenorix",
+      t("Practical guides from the Zenorix team on website development, e-commerce, software and mobile apps for businesses in Kerala.", lang),
+    title: t("Blog | Website & App Development Guides for Kerala | Zenorix", lang),
     description:
-      "Practical guides on website cost, choosing a developer, e-commerce and mobile apps for businesses in Kerala, from the Zenorix team in Kozhikode.",
+      t("Practical guides on website cost, choosing a developer, e-commerce and mobile apps for businesses in Kerala, from the Zenorix team in Kozhikode.", lang),
     changefreq: "weekly",
     priority: 0.6,
-    jsonLd: [breadcrumbs([{ name: "Blog", path: "/blog" }])],
+    jsonLd: [breadcrumbs(lang, [{ name: t("Blog", lang), path: localizePath("/blog", lang) }])],
   },
-  ...blogPosts.map((post): RouteSeo => {
+  ...(ar ? blogPostsAr : blogPosts).map((post) => {
     const path = `/blog/${post.slug}`
     return {
       path,
@@ -179,7 +188,7 @@ export const routes: RouteSeo[] = [
       intro: post.description,
       title: `${post.title} | Zenorix`,
       description: post.description,
-      changefreq: "monthly",
+      changefreq: "monthly" as const,
       priority: 0.6,
       jsonLd: [
         {
@@ -191,15 +200,15 @@ export const routes: RouteSeo[] = [
           dateModified: post.datePublished,
           author: { "@type": "Organization", name: post.author, url: `${SITE_URL}/` },
           publisher: { "@id": ORG_ID },
-          mainEntityOfPage: `${SITE_URL}${path}`,
+          mainEntityOfPage: `${SITE_URL}${localizePath(path, lang)}`,
           image: DEFAULT_IMAGE,
-          inLanguage: "en-IN",
+          inLanguage: ar ? "ar" : "en-IN",
         },
-        breadcrumbs([{ name: "Blog", path: "/blog" }, { name: post.title, path }]),
+        breadcrumbs(lang, [{ name: t("Blog", lang), path: localizePath("/blog", lang) }, { name: post.title, path: localizePath(path, lang) }]),
       ],
     }
   }),
-  ...servicePages.map((page): RouteSeo => {
+  ...(ar ? servicePagesAr : servicePages).map((page) => {
     const path = `/services/${page.slug}`
     return {
       path,
@@ -207,7 +216,7 @@ export const routes: RouteSeo[] = [
       description: page.metaDescription,
       h1: page.heroTitle,
       intro: page.heroSubtitle,
-      changefreq: "monthly",
+      changefreq: "monthly" as const,
       priority: 0.9,
       jsonLd: [
         {
@@ -216,7 +225,7 @@ export const routes: RouteSeo[] = [
           name: page.heroTitle,
           serviceType: page.heroTitle,
           description: page.metaDescription,
-          url: `${SITE_URL}${path}`,
+          url: `${SITE_URL}${localizePath(path, lang)}`,
           provider: { "@id": ORG_ID },
           areaServed: [{ "@type": "State", name: "Kerala" }, { "@type": "Country", name: "India" }],
           hasOfferCatalog: {
@@ -229,12 +238,24 @@ export const routes: RouteSeo[] = [
           },
         },
         faqPage(page.faqs),
-        breadcrumbs([{ name: page.heroTitle, path }]),
+        breadcrumbs(lang, [{ name: page.heroTitle, path: localizePath(path, lang) }]),
       ],
     }
   }),
 ]
 
-export const serviceLinks = servicePages.map((p) => ({ href: `/services/${p.slug}`, label: p.heroTitle }))
+  return pages.map((page) => ({
+    ...page,
+    lang,
+    basePath: page.path,
+    path: localizePath(page.path, lang),
+  }))
+}
+
+export const routes: RouteSeo[] = [...buildRoutes("en"), ...buildRoutes("ar")]
+
+// hrefs are unprefixed: router links add "/ar" through the basename
+export const getServiceLinks = (lang: Lang) =>
+  (lang === "ar" ? servicePagesAr : servicePages).map((p) => ({ href: `/services/${p.slug}`, label: p.heroTitle }))
 
 export const getRouteSeo = (path: string) => routes.find((r) => r.path === path)

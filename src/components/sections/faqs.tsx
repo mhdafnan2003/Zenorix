@@ -1,6 +1,10 @@
+import { isArabic, t } from "@/i18n"
 import { useState } from "react"
 import SectionTitle from "@components/ui/sectionTitle"
-import { faqCategories } from "@utils/fackData/faqData"
+import { faqCategories as englishFaqCategories } from "@utils/fackData/faqData"
+import { faqCategoriesAr } from "@/i18n/faqData.ar"
+
+const faqCategories = isArabic ? faqCategoriesAr : englishFaqCategories
 
 const Faqs = () => {
     const [activeCategory, setActiveCategory] = useState(faqCategories[0].id)
@@ -19,9 +23,9 @@ const Faqs = () => {
                 <div className="row">
                     <div className="col-xl-12 col-lg-12">
                         <SectionTitle>
-                            <SectionTitle.Name>FAQs</SectionTitle.Name>
-                            <SectionTitle.Title>Frequently Asked Questions</SectionTitle.Title>
-                            <SectionTitle.Description>Unsure about US!</SectionTitle.Description>
+                            <SectionTitle.Name>{t("FAQs")}</SectionTitle.Name>
+                            <SectionTitle.Title>{t("Frequently Asked Questions")}</SectionTitle.Title>
+                            <SectionTitle.Description>{t("Unsure about US!")}</SectionTitle.Description>
                         </SectionTitle>
                     </div>
                 </div>
@@ -29,16 +33,16 @@ const Faqs = () => {
                     <div className="col-lg-4 col-md-6">
                         <div className="book-call-intro text-center">
                             <img src="/images/about/logo1.png" alt="founder" title="founder" loading="lazy" />
-                            <h2>Questions? We're just one quick call away!</h2>
+                            <h2>{t("Questions? We're just one quick call away!")}</h2>
                             <a href="tel:6282878105" className="theme-btn">
-                                Call now <i className="ri-phone-line" />
+                                {t("Call now")} <i className="ri-phone-line" />
                             </a>
-                            <p>Prefer to email? <a href="mailto:zenorix.digitals@gmail.com">zenorix.digitals@gmail.com</a></p>
+                            <p>{t("Prefer to email?")} <a href="mailto:zenorix.digitals@gmail.com">zenorix.digitals@gmail.com</a></p>
                         </div>
                     </div>
 
                     <div className="col-lg-8 col-md-6">
-                        <div className="zenorix-faq-tabs" role="tablist" aria-label="FAQ categories">
+                        <div className="zenorix-faq-tabs" role="tablist" aria-label={t("FAQ categories")}>
                             {faqCategories.map(({ id, label }) => (
                                 <button
                                     key={id}

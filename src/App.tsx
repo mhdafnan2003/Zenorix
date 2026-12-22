@@ -1,3 +1,4 @@
+import { t } from '@/i18n'
 import { lazy, Suspense, useEffect } from 'react'
 import { Route, Routes, useLocation, Navigate } from 'react-router-dom'
 const ContactPage = lazy(() => import('@components/pages/contactPage'))
@@ -81,10 +82,10 @@ const App = () => {
         href="https://wa.me/917012977575"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat with Zenorix on WhatsApp"
-        title="Message us on WhatsApp"
+        aria-label={t("Chat with Zenorix on WhatsApp")}
+        title={t("Message us on WhatsApp")}
       >
-        <span className="zenorix-whatsapp-float__label">Chat us</span>
+        <span className="zenorix-whatsapp-float__label">{t("Chat us")}</span>
         <i className="ri-whatsapp-line" aria-hidden="true" />
       </a>
 

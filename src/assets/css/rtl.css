@@ -1,0 +1,39 @@
+/* Language switcher (both languages) */
+.zenorix-header__lang { display: inline-flex; align-items: center; gap: 6px; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.zenorix-header__lang:hover { color: #b8d3ff; }
+.zenorix-header__actions { gap: 20px; }
+
+/* Arabic, right-to-left. Arabic letters must stay joined, so no letter spacing. */
+html[dir="rtl"] *:not(#_) { letter-spacing: normal !important; }
+html[dir="rtl"] body,
+html[dir="rtl"] body :is(h1, h2, h3, h4, h5, h6, p, a, li, span, button, input, select, textarea, label, small, strong, dt, dd, time):not([class^="ri-"]) {
+  font-family: "IBM Plex Sans Arabic", "Manrope", sans-serif !important;
+}
+html[dir="rtl"] h1,
+html[dir="rtl"] h1 * { line-height: 1.25 !important; }
+html[dir="rtl"] h2 { line-height: 1.35; }
+
+/* Directional icons point the other way */
+html[dir="rtl"] .ri-arrow-right-up-line::before,
+html[dir="rtl"] .ri-arrow-right-line::before,
+html[dir="rtl"] .rtl-flip { display: inline-block; transform: scaleX(-1); }
+
+/* Mobile drawer slides in from the left */
+@media (max-width: 1100px) {
+  html[dir="rtl"] .zenorix-header__nav { inset: 0 auto 0 0; border-left: 0; border-right: 1px solid rgba(255,255,255,.12); box-shadow: 28px 0 70px rgba(0,0,0,.35); }
+  html[dir="rtl"] .zenorix-header:not(.is-menu-open) .zenorix-header__nav { transform: translateX(-105%); }
+  html[dir="rtl"] .zenorix-header__services-toggle { text-align: right; }
+}
+
+/* Floating WhatsApp button moves to the left */
+html[dir="rtl"] .zenorix-whatsapp-float { right: auto; left: max(24px, env(safe-area-inset-left)); }
+html[dir="rtl"] .zenorix-whatsapp-float__label { right: auto; left: 56px; }
+
+/* Physical left/right rules mirrored */
+html[dir="rtl"] .zenorix-legal :is(ul, ol) { padding-left: 0; padding-right: 22px; }
+html[dir="rtl"] :is(.zenorix-aboutpage__vm > h2, .zenorix-aboutpage__vm-list > div:last-child, .zenorix-contact__form button, .zenorix-svcpage__faq-q, #faqs .accordion-button) { text-align: right; }
+@media (min-width: 768px) {
+  html[dir="rtl"] .zenorix-aboutpage__vm-list > div:nth-child(2)::before { left: auto; right: -32px; }
+}
+html[dir="rtl"] .zenorix-aboutpage__team-slider .swiper-button-prev { right: auto; left: 52px; }
+html[dir="rtl"] .zenorix-aboutpage__team-slider .swiper-button-next { right: auto; left: 0; }
