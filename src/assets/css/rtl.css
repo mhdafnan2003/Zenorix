@@ -1,5 +1,5 @@
 /* Language switcher (both languages) */
-.zenorix-header__lang { display: inline-flex; align-items: center; gap: 6px; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.zenorix-header__lang { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex-shrink: 0; color: #fff; font-size: 22px; text-decoration: none; }
 .zenorix-header__lang:hover { color: #b8d3ff; }
 .zenorix-header__actions { gap: 20px; }
 

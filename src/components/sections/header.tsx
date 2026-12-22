@@ -45,9 +45,10 @@ const Header = () => {
   const [isFixed, setIsFixed] = useState(false)
   const { pathname, hash } = useLocation()
   const otherLang = isArabic ? "en" : "ar"
+  const langSwitchLabel = isArabic ? "English" : "العربية"
   const langSwitch = (
-    <a className="zenorix-header__lang" href={localizePath(pathname, otherLang) + hash} hrefLang={otherLang} lang={otherLang}>
-      <i className="ri-global-line" aria-hidden="true" />{isArabic ? "English" : "العربية"}
+    <a className="zenorix-header__lang" href={localizePath(pathname, otherLang) + hash} hrefLang={otherLang} lang={otherLang} aria-label={langSwitchLabel} title={langSwitchLabel}>
+      <i className="ri-global-line" aria-hidden="true" />
     </a>
   )
 
