@@ -39,13 +39,13 @@ const journey = [
 ]
 
 const team = [
-  { name: "Mohamed Afnan", role: "Co-founder", photo: "/images/about/person3.png" },
-  { name: "Shamil Shan", role: "Co-founder, UI/UX Designer", photo: "/images/about/person4.png" },
-  { name: "Nihad Hasni", role: "Digital Marketer, Co-founder", photo: "/images/about/team-black-suit.png" },
+  { name: "Muhammed Afnan", role: "Founder", photo: "/images/about/person3.png" },
+  { name: "Shamil V K", role: "Co-founder, UI/UX Designer", photo: "/images/about/person4.png" },
+  { name: "Ahmed Nihad Hasni", role: "Digital Marketer, Co-founder", photo: "/images/about/team-black-suit.png" },
   { name: "Aswin KP", role: "Video Editor, Co-founder", photo: "/images/about/aswin-coat.png" },
-  { name: "Aman Husain", role: "Fullstack Developer", photo: "/images/about/person2.png" },
-  { name: "Ajmal PT", role: "Fullstack Developer", photo: "/images/about/person1.png" },
-  { name: "Jinto Raj", role: "Fullstack Developer", photo: "/images/about/jinto-raj-color.png" },
+  { name: "Aman Husain K", role: "Fullstack Developer", photo: "/images/about/person2.png" },
+  { name: "Ajmal P A", role: "Fullstack Developer", photo: "/images/about/person1.png" },
+  { name: "Jinto Raj P T", role: "Fullstack Developer", photo: "/images/about/jinto-raj-color.png" },
 ]
 
 const AboutPage = () => {
