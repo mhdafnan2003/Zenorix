@@ -209,6 +209,7 @@ export const ar: Record<string, string> = {
   "Our people": "فريقنا",
   "The people behind Zenorix": "الأشخاص وراء Zenorix",
   "Zenorix team": "فريق Zenorix",
+  "Founder": "المؤسس",
   "Co-founder": "شريك مؤسس",
   "Co-founder, UI/UX Designer": "شريك مؤسس، مصمم واجهات",
   "Digital Marketer, Co-founder": "مسوّق رقمي، شريك مؤسس",
